@@ -152,12 +152,25 @@
 </footer>
 
 <script>
-  // Codice del modulo Formspree: le risposte arrivano per email.
-  // Per usarne un altro, sostituite solo l'indirizzo qui sotto.
+  // Le risposte vanno nel foglio Google, che avvisa anche per email.
+  const FOGLIO = 'https://script.google.com/macros/s/AKfycbzbIXzYX6TSC5aS7N_MQ4F1VM_yQZ57IbrI169RubAbBGLKEWmK4Y_m5Wds1uBISWzV/exec';
+  // Riserva: se il foglio non risponde, la risposta arriva per email da Formspree.
   const FORMSPREE = 'https://formspree.io/f/xrejoedj';
 
   const el = id => document.getElementById(id);
   let numPartecipanti = 1;
+  // Riconosce la stessa risposta se viene spedita due volte
+  let codice = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+
+  async function inviaAlFoglio(dati) {
+    if (!FOGLIO) return false;
+    try {
+      const stop = new AbortController();
+      setTimeout(() => stop.abort(), 25000);
+      const risposta = await fetch(FOGLIO, { method: 'POST', body: JSON.stringify(dati), signal: stop.signal });
+      return (await risposta.json()).ok === true;
+    } catch (e) { return false; }
+  }
 
   el('rsvp-presenza').addEventListener('change', function() {
     el('rsvp-errore').textContent = '';
@@ -233,11 +246,19 @@
     el('rsvp-riserva').style.display = 'none';
 
     try {
-      const risposta = await fetch(FORMSPREE, {
+      const salvata = await inviaAlFoglio({
+        presenza, codice, messaggio: nota, trappola: el('rsvp-trappola').value,
+        persone: righe.map(r => ({
+          nome: r.querySelector('input').value.trim(),
+          eta: si ? r.querySelector('.eta').value : '',
+          cibo: si ? r.querySelector('.cibo').value : ''
+        }))
+      });
+      const risposta = salvata ? { ok: true } : await fetch(FORMSPREE, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          _subject: `RSVP matrimonio: ${primo}, ${si ? righe.length + (righe.length > 1 ? ' presenti' : ' presente') + (bambini ? `, di cui ${bambini} ${bambini > 1 ? 'bambini' : 'bambino'}` : '') : 'non viene'}`,
+          _subject: `Conferma matrimonio: ${primo}, ${si ? righe.length + (righe.length > 1 ? ' presenti' : ' presente') + (bambini ? `, di cui ${bambini} ${bambini > 1 ? 'bambini' : 'bambino'}` : '') : 'non viene'}`,
           _gotcha: el('rsvp-trappola').value,
           evento: 'Matrimonio 17 giugno 2027',
           presenza: si ? 'Sì' : 'No',
