@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex"/>
+  <meta property="og:title" content="Francesco &amp; Marilena"/>
+  <meta property="og:description" content="17 Giugno 2027 · Sicilia"/>
+  <meta property="og:image" content="https://francesco-e-marilena.github.io/francesco-e-marilena/anteprima.jpg"/>
   <title>Regalo — Francesco & Marilena</title>
   <link rel="stylesheet" href="style.css">
   <style>
@@ -23,20 +27,19 @@
       color: var(--brown-dark); margin-bottom: 0.3rem;
     }
     .iban-label {
-      font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 0.8rem;
+      font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold-dark); margin-bottom: 0.8rem;
     }
     .iban-code {
       font-family: 'Jost', sans-serif;
-      font-size: 13px; font-weight: 400;
+      font-size: clamp(13px, 4.1vw, 16px); font-weight: 400;
       color: var(--brown-mid);
       background: var(--cream);
       border: 0.5px solid var(--gold-light);
       border-radius: 8px;
-      padding: 11px 14px;
-      letter-spacing: 1.5px;
+      padding: 11px 6px;
+      letter-spacing: 0;
       margin-bottom: 1rem;
-      word-break: break-all;
     }
     .copy-btn {
       background: transparent;
@@ -44,13 +47,13 @@
       border-radius: 8px;
       padding: 10px 20px;
       font-family: 'Jost', sans-serif;
-      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
-      color: var(--gold); cursor: pointer;
+      font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold-dark); cursor: pointer;
       transition: background 0.2s, color 0.2s;
       width: 100%;
     }
-    .copy-btn:hover { background: var(--gold); color: #fff; }
-    .copy-btn.copied { background: var(--gold); color: #fff; }
+    .copy-btn:hover { background: var(--gold-dark); color: #fff; }
+    .copy-btn.copied { background: var(--gold-dark); color: #fff; }
   </style>
 </head>
 <body>
@@ -60,6 +63,7 @@
   <a href="cerimonia.html">Cerimonia</a>
   <a href="ricevimento.html">Ricevimento</a>
   <a href="programma.html">Programma</a>
+  <a href="testimoni-sposo.html">Testimoni</a>
   <a href="rsvp.html">RSVP</a>
   <a href="regalo.html" class="active">Regalo</a>
 </nav>
@@ -87,7 +91,7 @@
   <div class="iban-card">
     <p class="iban-name">Francesco Di Pasquale</p>
     <p class="iban-label">IBAN</p>
-    <div class="iban-code" id="iban-f">IT04T0347501605CC0013137058</div>
+    <div class="iban-code" id="iban-f">IT04 T034 7501 605C C001 3137 058</div>
     <button class="copy-btn" onclick="copyIban('iban-f', this)">Copia IBAN</button>
   </div>
 </section>
@@ -110,13 +114,14 @@
     <a href="cerimonia.html">Cerimonia</a>
     <a href="ricevimento.html">Ricevimento</a>
     <a href="programma.html">Programma</a>
+    <a href="testimoni-sposo.html">Testimoni</a>
     <a href="rsvp.html">RSVP</a>
   </nav>
 </footer>
 
 <script>
   function copyIban(id, btn) {
-    const text = document.getElementById(id).textContent.trim();
+    const text = document.getElementById(id).textContent.replace(/\s/g, '');
     navigator.clipboard.writeText(text).then(() => {
       btn.textContent = 'Copiato! ✓';
       btn.classList.add('copied');
@@ -124,7 +129,7 @@
         btn.textContent = 'Copia IBAN';
         btn.classList.remove('copied');
       }, 2000);
-    });
+    }).catch(() => { btn.textContent = 'Tenete premuto sull\'IBAN per copiarlo'; });
   }
 </script>
 </body>

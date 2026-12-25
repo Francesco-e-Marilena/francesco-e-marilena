@@ -3,8 +3,51 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex"/>
+  <meta property="og:title" content="Francesco &amp; Marilena"/>
+  <meta property="og:description" content="17 Giugno 2027 · Sicilia"/>
+  <meta property="og:image" content="https://francesco-e-marilena.github.io/francesco-e-marilena/anteprima.jpg"/>
   <title>Programma — Francesco & Marilena</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .scena { --nav: 56px; --alto: #fdf8f5; --medio: #fdf8f5; --basso: #fdf8f5; margin-top: calc(-1 * var(--nav)); color: var(--brown-dark); }
+    .scena.viva { height: 480vh; }
+    .palco { position: relative; height: 100vh; min-height: 540px; overflow: hidden; background: linear-gradient(var(--alto), var(--medio) 48%, var(--basso) 78%); }
+    .viva .palco { position: sticky; top: 0; height: 100lvh; min-height: 0; }
+    .scena, .orari button { transition: color 0.5s; }
+    .scena.buio { color: #fff; }
+    .veduta { position: absolute; left: 50%; bottom: 0; width: max(100%, 88vh); aspect-ratio: 1024 / 493; transform: translateX(-50%); }
+    .veduta img { position: absolute; inset: 0; width: 100%; height: 100%; filter: saturate(0.8); }
+    .veduta img + img { opacity: 0; filter: saturate(0.6) brightness(1.04); }
+    .veduta img:last-child { filter: saturate(0.7) brightness(1.1); }
+    .disco { position: absolute; left: 0; top: 0; width: 54px; height: 54px; margin: -27px; border-radius: 50%; opacity: 0; will-change: transform; }
+    .titolo, .momenti { position: absolute; left: 1.4rem; right: 1.4rem; top: calc(var(--nav) + 7vh); text-align: center; }
+    .titolo h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic; font-size: clamp(44px, 12vw, 64px); line-height: 1.1; }
+    .titolo .invito { font-size: 17px; color: var(--brown-mid); margin-top: 0.8rem; line-height: 1.5; }
+    .momenti { visibility: hidden; }
+    .orologio { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(54px, 16vw, 76px); line-height: 1; color: var(--gold-dark); font-variant-numeric: lining-nums tabular-nums; transition: color 0.5s; }
+    .buio .orologio { color: #ecd0b0; }
+    .testi { display: grid; margin-top: 0.7rem; font-size: 17px; line-height: 1.5; }
+    .testi > div { grid-area: 1 / 1; opacity: 0; }
+    .testi .cosa { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; font-size: 29px; line-height: 1.25; }
+    .orari { display: none; }
+    .viva .orari { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(100lvh - 100svh + 16px); display: flex; padding: 0 6px; background: rgba(253,248,245,0.88); border-radius: 10px; transition: background 0.5s; }
+    .buio .orari { background: rgba(29,32,41,0.78) !important; }
+    .orari button { min-width: 56px; min-height: 46px; font: 400 15px 'Jost', sans-serif; font-variant-numeric: tabular-nums; color: var(--brown-dark); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }
+    .orari button[aria-current] { border-color: var(--gold-dark); color: var(--gold-dark); }
+    .buio .orari button { color: #fff; }
+    .buio .orari button[aria-current] { border-color: #ecd0b0; color: #ecd0b0; }
+    .orari button:focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
+    .buio .orari button:focus-visible { outline-color: #fff; }
+    @media (max-height: 520px) {
+      .veduta { transform: translate(-50%, 42%); }
+      .titolo, .momenti { top: calc(var(--nav) + 6px); }
+      .titolo h1 { font-size: 38px; } .titolo .invito { margin-top: 0; font-size: 15px; }
+      .viva .momenti { display: flex; justify-content: center; align-items: center; gap: 1.6rem; }
+      .testi { margin: 0; text-align: left; }
+      .testi .cosa { font-size: 24px; } .orologio { font-size: 50px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -13,16 +56,42 @@
   <a href="cerimonia.html">Cerimonia</a>
   <a href="ricevimento.html">Ricevimento</a>
   <a href="programma.html" class="active">Programma</a>
+  <a href="testimoni-sposo.html">Testimoni</a>
   <a href="rsvp.html">RSVP</a>
   <a href="regalo.html">Regalo</a>
 </nav>
 
-<div class="page-hero">
-  <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1400&q=80');"></div>
-  <div class="page-hero-content">
-    <p class="page-hero-label">17 Giugno 2027</p>
-    <h1 class="page-hero-title">La giornata</h1>
-    <p class="page-hero-sub">Sicilia · Italia</p>
+<!-- La giornata che scorre: le ore cambiano con lo scorrimento o toccando gli orari in basso -->
+<div class="scena">
+  <div class="palco">
+    <div class="disco"></div>
+    <div class="veduta">
+      <img src="commenda-giorno.webp" width="1024" height="493" alt="La Commenda di San Calogero tra le palme"/>
+      <img src="commenda-tramonto.webp" width="1024" height="493" alt=""/>
+      <img src="commenda-notte.webp" width="1024" height="493" alt=""/>
+    </div>
+    <div class="titolo">
+      <p class="section-label">17 Giugno 2027</p>
+      <h1>La giornata</h1>
+      <p class="invito">Scorrete per viverla, dal pomeriggio alla notte</p>
+    </div>
+    <div class="momenti" aria-hidden="true">
+      <p class="orologio">16:00</p>
+      <div class="testi">
+        <div><p class="cosa">Cerimonia</p><p>Duomo di Ortigia</p></div>
+        <div><p class="cosa">Trasferimento alla tenuta</p><p>Verso Augusta</p></div>
+        <div><p class="cosa">Welcome drink &amp; aperitivo</p><p>Commenda di San Calogero</p></div>
+        <div><p class="cosa">Cena</p><p>Il sole è appena tramontato</p></div>
+        <div><p class="cosa">Torta, musica &amp; balli</p><p>Fino a tarda notte</p></div>
+      </div>
+    </div>
+    <div class="orari" role="group" aria-label="Vai a un momento della giornata">
+      <button type="button" aria-label="16:00, cerimonia">16:00</button>
+      <button type="button" aria-label="17:30, trasferimento">17:30</button>
+      <button type="button" aria-label="18:30, aperitivo">18:30</button>
+      <button type="button" aria-label="21:00, cena">21:00</button>
+      <button type="button" aria-label="00:30, torta e balli">00:30</button>
+    </div>
   </div>
 </div>
 
@@ -36,7 +105,7 @@
 
   <div class="timeline" style="margin-top: 2.5rem;">
     <div class="tl-item">
-      <span class="tl-time">16:30</span>
+      <span class="tl-time">16:00</span>
       <div class="tl-track"><div class="tl-dot"></div><div class="tl-wire"></div></div>
       <div class="tl-content">
         <p class="tl-label">Cerimonia</p>
@@ -44,7 +113,7 @@
       </div>
     </div>
     <div class="tl-item">
-      <span class="tl-time">18:00</span>
+      <span class="tl-time">17:30</span>
       <div class="tl-track"><div class="tl-dot"></div><div class="tl-wire"></div></div>
       <div class="tl-content">
         <p class="tl-label">Trasferimento alla tenuta</p>
@@ -52,7 +121,7 @@
       </div>
     </div>
     <div class="tl-item">
-      <span class="tl-time">19:00</span>
+      <span class="tl-time">18:30</span>
       <div class="tl-track"><div class="tl-dot"></div><div class="tl-wire"></div></div>
       <div class="tl-content">
         <p class="tl-label">Welcome drink & aperitivo</p>
@@ -87,7 +156,7 @@
     <div class="card">
       <div class="card-icon">✦</div>
       <p class="card-title">Intolleranze</p>
-      <p class="card-body">Lo chef prepara menù alternativi per vegetariani, vegani, celiaci e allergie al pesce.</p>
+      <p class="card-body">Lo chef prepara menù alternativi per vegetariani, vegani, celiaci e allergie al pesce. Indicatelo nell'<a href="rsvp.html" style="color: var(--gold-dark);">RSVP</a>.</p>
     </div>
     <div class="card">
       <div class="card-icon">✦</div>
@@ -97,7 +166,7 @@
     <div class="card">
       <div class="card-icon">✦</div>
       <p class="card-title">Bambini</p>
-      <p class="card-body">I bambini sono i benvenuti. Abbiamo pensato ad un'animazione per loro. Contattateci per organizzare al meglio la loro serata.</p>
+      <p class="card-body">I bambini sono i benvenuti. Abbiamo pensato ad un'animazione per loro. Segnalateli nell'<a href="rsvp.html" style="color: var(--gold-dark);">RSVP</a>, così organizziamo al meglio la loro serata.</p>
     </div>
   </div>
 </section>
@@ -111,9 +180,84 @@
     <a href="index.html">Home</a>
     <a href="cerimonia.html">Cerimonia</a>
   <a href="ricevimento.html">Ricevimento</a>
+    <a href="testimoni-sposo.html">Testimoni</a>
     <a href="rsvp.html">RSVP</a>
     <a href="regalo.html">Regalo</a>
   </nav>
 </footer>
+<script>
+  // Il sole tramonta alle 20:22, l'ora vera del 17 giugno 2027 ad Augusta.
+  (function () {
+    const scena = document.querySelector('.scena');
+    const nav = document.querySelector('nav');
+    const alt = () => scena.style.setProperty('--nav', nav.offsetHeight + 'px');
+    alt(); addEventListener('resize', alt);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelector('.invito').textContent = 'Dal pomeriggio alla notte';
+      return;
+    }
+
+    // Per cambiare un orario: qui (in minuti dalla mezzanotte), nei bottoni e nell'elenco piu' sotto
+    const ORE = [930, 960, 1050, 1110, 1260, 1470];
+    const CIELO = [
+      [930, 'fdf8f5', 'fdf8f5', 'fdf8f5'], [960, 'ebf0f2', 'f5f3ef', 'fdf6ee'], [1050, 'e3e9eb', 'f0eae3', 'f8ead9'],
+      [1110, 'd8dee1', 'ebdfd2', 'f3d9bb'], [1200, 'babbc0', 'd8c1ad', 'e6bd92'], [1238, '676a76', '94858a', 'c49e83'],
+      [1260, '494c59', '716b74', 'ae8f7c'], [1470, '1d2029', '2f323d', '544f55']
+    ].map(([t, ...c]) => [t, c.map(h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)))]);
+    const PASSI = 5.3;
+    const tra = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a)));
+    const dolce = x => x * x * (3 - 2 * x);
+    const $ = s => scena.querySelector(s);
+    const palco = $('.palco'), titolo = $('.titolo'), momenti = $('.momenti'), orologio = $('.orologio'), veduta = $('.veduta'), disco = $('.disco');
+    const testi = [...scena.querySelectorAll('.testi > div')], bottoni = [...scena.querySelectorAll('.orari button')];
+    const [giorno, tramonto, notte] = veduta.children;
+    let attesa = false;
+    const corsa = () => scena.offsetHeight - palco.offsetHeight;
+
+    function disegna() {
+      attesa = false;
+      const p = tra(-scena.getBoundingClientRect().top / corsa(), 0, 1) * PASSI;
+      const i = Math.min(4, Math.floor(p));
+      const t = p >= 5 ? 1470 : ORE[i] + (ORE[i + 1] - ORE[i]) * dolce(tra(p - i, 0.2, 0.8));
+
+      let k = 0; while (k < CIELO.length - 2 && t > CIELO[k + 1][0]) k++;
+      const m = tra(t, CIELO[k][0], CIELO[k + 1][0]);
+      ['--alto', '--medio', '--basso'].forEach((n, j) =>
+        scena.style.setProperty(n, 'rgb(' + CIELO[k][1][j].map((v, z) => Math.round(v + (CIELO[k + 1][1][j][z] - v) * m)) + ')'));
+
+      const tr = tra(t, 1080, 1205), no = tra(t, 1215, 1285);
+      giorno.style.opacity = tr < 1 ? 1 : 0; tramonto.style.opacity = no < 1 ? tr : 0; notte.style.opacity = no;
+      scena.classList.toggle('buio', t > 1221);
+
+      const L = palco.clientWidth, A = palco.clientHeight, f = veduta.getBoundingClientRect();
+      const tetto = f.top - palco.getBoundingClientRect().top + f.height * 0.53, cima = nav.offsetHeight + 44;
+      if (t < 1240) {                                          // il sole scende dietro la casa
+        const u = tra(1222 - t, 0, 262), giu = Math.max(0, t - 1222);
+        disco.style.transform = `translate(${L * (0.66 + 0.2 * u)}px,${tetto + 40 + giu - u * (tetto + 40 - cima)}px)`;
+        disco.style.background = '#e3b27f';
+        disco.style.opacity = tra(t, 932, 958) * (1 - tra(t, 1218, 1232));
+      } else {                                                 // e risale la luna
+        const l = tra(t, 1240, 1470);
+        disco.style.transform = `translate(${L * (0.1 + 0.06 * l)}px,${tetto - l * tetto * 0.38}px)`;
+        disco.style.background = '#f8f1e4';
+        disco.style.opacity = tra(t, 1244, 1300) * 0.92;
+      }
+
+      const n = 1 - dolce(tra(p, 0.1, 0.42)), o = dolce(tra(p, 0.48, 0.78));
+      titolo.style.opacity = n; titolo.style.visibility = n ? 'visible' : 'hidden';
+      momenti.style.opacity = o; momenti.style.visibility = o ? 'visible' : 'hidden';
+      const mm = Math.round(Math.max(t, 960)) % 1440;
+      orologio.textContent = String(Math.floor(mm / 60)).padStart(2, '0') + ':' + String(mm % 60).padStart(2, '0');
+      testi.forEach((e, j) => { e.style.opacity = j === 4 && p > 5 ? 1 : 1 - dolce(tra(Math.abs(p - j - 1), 0.24, 0.46)); });
+      const qui = Math.round(p) - 1;
+      bottoni.forEach((b, j) => { if (j === Math.min(qui, 4)) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    }
+    bottoni.forEach((b, j) => { b.onclick = () => scrollTo({ top: scrollY + scena.getBoundingClientRect().top + corsa() * (j + 1) / PASSI + 1, behavior: 'smooth' }); });
+    scena.classList.add('viva');
+    addEventListener('scroll', () => { if (!attesa) { attesa = true; requestAnimationFrame(disegna); } }, { passive: true });
+    addEventListener('resize', disegna);
+    disegna();
+  })();
+</script>
 </body>
 </html>

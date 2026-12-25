@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex"/>
+  <meta property="og:title" content="Francesco &amp; Marilena"/>
+  <meta property="og:description" content="17 Giugno 2027 · Sicilia"/>
+  <meta property="og:image" content="https://francesco-e-marilena.github.io/francesco-e-marilena/anteprima.jpg"/>
   <title>Francesco & Marilena — 17 Giugno 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
@@ -12,9 +16,10 @@
       --cream: #fdf8f5;
       --gold: #c4956a;
       --gold-light: #e8d5c8;
+      --gold-dark: #8f6039;
       --brown-dark: #2c2220;
       --brown-mid: #6b5548;
-      --brown-light: #8a7060;
+      --brown-light: #7a6152;
     }
     html { scroll-behavior: smooth; }
     body {
@@ -35,12 +40,12 @@
       display: flex; justify-content: center; flex-wrap: wrap;
     }
     nav a {
-      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
       color: var(--brown-light); text-decoration: none;
       padding: 16px 12px; border-bottom: 2px solid transparent;
       transition: color 0.2s, border-color 0.2s;
     }
-    nav a:hover, nav a.active { color: var(--gold); border-bottom-color: var(--gold); }
+    nav a:hover, nav a.active { color: var(--gold-dark); border-bottom-color: var(--gold); }
 
     .hero {
       position: relative; text-align: center;
@@ -56,8 +61,8 @@
     .hero:hover .hero-bg { transform: scale(1.04); }
     .hero-content { position: relative; z-index: 1; padding: 0 2rem; }
     .hero-label {
-      font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
-      color: rgba(255,255,255,0.7); margin-bottom: 1.4rem;
+      font-size: 12px; letter-spacing: 5px; text-transform: uppercase;
+      color: rgba(255,255,255,0.92); margin-bottom: 1.4rem;
       opacity: 0; animation: fadeUp 0.8s ease forwards 0.1s;
     }
     .hero-names {
@@ -66,16 +71,16 @@
       font-weight: 300; font-style: italic; color: #fff; line-height: 1.05;
       opacity: 0; animation: fadeUp 0.8s ease forwards 0.25s;
     }
-    .hero-amp { color: var(--gold); }
+    .hero-amp { color: #dcb08a; }
     .hero-date {
-      font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
-      color: rgba(255,255,255,0.65); margin-top: 1.4rem;
+      font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+      color: rgba(255,255,255,0.92); margin-top: 1.4rem;
       opacity: 0; animation: fadeUp 0.8s ease forwards 0.4s;
     }
     .hero-scroll {
       position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
       z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px;
-      color: rgba(255,255,255,0.5); font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,255,255,0.85); font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
       animation: bounce 2s infinite;
     }
     @keyframes bounce {
@@ -97,31 +102,46 @@
       font-family: 'Cormorant Garamond', serif; font-size: 38px;
       font-weight: 300; color: var(--gold); line-height: 1; display: block;
     }
-    .countdown-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--brown-light); margin-top: 4px; }
+    .countdown-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--brown-light); margin-top: 4px; }
 
-    .section-label { font-size: 10px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin-bottom: 0.4rem; text-align: center; }
-    .body-text { font-size: 15px; color: var(--brown-mid); line-height: 1.9; text-align: center; max-width: 520px; margin: 0 auto; }
+    .section-label { font-size: 12px; letter-spacing: 3px; color: var(--gold-dark); text-transform: uppercase; margin-bottom: 0.8rem; text-align: center; }
+    .body-text { font-size: 17px; color: var(--brown-mid); line-height: 1.9; text-align: center; max-width: 520px; margin: 0 auto; }
 
-    .quick-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 2.5rem 3rem; }
+    .quick-links { max-width: 520px; margin: 0 auto; padding: 0 1.6rem 2rem; }
     .quick-link {
-      background: #fff; border: 0.5px solid var(--gold-light);
-      border-radius: 12px; padding: 1.4rem 1rem; text-align: center;
-      text-decoration: none; transition: border-color 0.2s, transform 0.2s; display: block;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 1.15rem 0.2rem; text-decoration: none;
+      border-bottom: 1px solid var(--gold-light); transition: border-color 0.3s;
     }
-    .quick-link:hover { border-color: var(--gold); transform: translateY(-2px); }
-    .quick-link-icon { font-size: 18px; color: var(--gold); opacity: 0.8; margin-bottom: 8px; }
-    .quick-link-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--brown-light); }
+    .quick-link:first-child { border-top: 1px solid var(--gold-light); }
+    .quick-link-title {
+      display: block; font-family: 'Cormorant Garamond', serif; font-size: 27px;
+      font-style: italic; font-weight: 400; color: var(--brown-dark); line-height: 1.2;
+    }
+    .quick-link-info { display: block; font-size: 15px; color: var(--brown-light); line-height: 1.5; margin-top: 2px; }
+    .quick-link-arrow {
+      flex: none; width: 9px; height: 9px; margin-right: 4px;
+      border: solid var(--gold); border-width: 1px 1px 0 0;
+      transform: rotate(45deg); transition: transform 0.3s;
+    }
+    .quick-link:active { background: rgba(232,213,200,0.3); }
+    @media (hover: hover) {
+      .quick-link:hover { border-bottom-color: var(--gold); }
+      .quick-link:hover .quick-link-arrow { transform: translateX(4px) rotate(45deg); }
+    }
 
     footer { text-align: center; padding: 3rem 2rem 2rem; border-top: 0.5px solid var(--gold-light); margin-top: 2rem; }
     .footer-names { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: var(--gold); opacity: 0.8; }
-    .footer-sub { font-size: 10px; letter-spacing: 3px; color: var(--brown-light); text-transform: uppercase; margin-top: 6px; }
-    .footer-nav { display: flex; justify-content: center; gap: 16px; margin-top: 1.5rem; flex-wrap: wrap; }
-    .footer-nav a { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--brown-light); text-decoration: none; transition: color 0.2s; }
-    .footer-nav a:hover { color: var(--gold); }
+    .footer-sub { font-size: 12px; letter-spacing: 2px; color: var(--brown-light); text-transform: uppercase; margin-top: 6px; }
+    .footer-nav { position: static; background: none; backdrop-filter: none; border: 0; display: flex; justify-content: center; gap: 16px; margin-top: 1.5rem; flex-wrap: wrap; }
+    .footer-nav a { font-size: 11px; letter-spacing: 1.5px; padding: 8px 4px; text-transform: uppercase; color: var(--brown-light); text-decoration: none; transition: color 0.2s; }
+    .footer-nav a:hover { color: var(--gold-dark); }
 
+    @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01s !important; animation-iteration-count: 1 !important; transition: none !important; } }
     @media (max-width: 500px) {
-      .quick-links { grid-template-columns: 1fr 1fr; }
-      nav a { padding: 12px 8px; font-size: 9px; letter-spacing: 2px; }
+      nav:not(.footer-nav) { display: grid; grid-template-columns: repeat(12, 1fr); }
+      nav:not(.footer-nav) a { grid-column: span 3; padding: 10px 1px; font-size: clamp(9.5px, 2.75vw, 11px); letter-spacing: clamp(0.3px, 0.2vw, 1.2px); text-align: center; }
+      nav:not(.footer-nav) a:nth-child(n+5) { grid-column: span 4; }
       .countdown { gap: 1.2rem; }
     }
   </style>
@@ -133,6 +153,7 @@
   <a href="cerimonia.html">Cerimonia</a>
   <a href="ricevimento.html">Ricevimento</a>
   <a href="programma.html">Programma</a>
+  <a href="testimoni-sposo.html">Testimoni</a>
   <a href="rsvp.html">RSVP</a>
   <a href="regalo.html">Regalo</a>
 </nav>
@@ -162,11 +183,12 @@
 </div>
 
 <div class="quick-links">
-  <a class="quick-link" href="cerimonia.html"><div class="quick-link-icon">✦</div><div class="quick-link-label">Cerimonia</div></a>
-  <a class="quick-link" href="ricevimento.html"><div class="quick-link-icon">✦</div><div class="quick-link-label">Ricevimento</div></a>
-  <a class="quick-link" href="programma.html"><div class="quick-link-icon">✦</div><div class="quick-link-label">Programma</div></a>
-  <a class="quick-link" href="rsvp.html"><div class="quick-link-icon">✦</div><div class="quick-link-label">RSVP</div></a>
-  <a class="quick-link" href="regalo.html"><div class="quick-link-icon">✦</div><div class="quick-link-label">Regalo</div></a>
+  <a class="quick-link" href="cerimonia.html"><span><span class="quick-link-title">Cerimonia</span><span class="quick-link-info">Duomo di Ortigia, ore 16:00</span></span><span class="quick-link-arrow"></span></a>
+  <a class="quick-link" href="ricevimento.html"><span><span class="quick-link-title">Ricevimento</span><span class="quick-link-info">Commenda di San Calogero, ore 18:30</span></span><span class="quick-link-arrow"></span></a>
+  <a class="quick-link" href="programma.html"><span><span class="quick-link-title">Programma</span><span class="quick-link-info">La giornata, ora per ora</span></span><span class="quick-link-arrow"></span></a>
+  <a class="quick-link" href="testimoni-sposo.html"><span><span class="quick-link-title">Testimoni</span><span class="quick-link-info">Le persone al nostro fianco</span></span><span class="quick-link-arrow"></span></a>
+  <a class="quick-link" href="rsvp.html"><span><span class="quick-link-title">RSVP</span><span class="quick-link-info">Confermate entro il 30 aprile 2027</span></span><span class="quick-link-arrow"></span></a>
+  <a class="quick-link" href="regalo.html"><span><span class="quick-link-title">Regalo</span><span class="quick-link-info">Il nostro viaggio in Giappone</span></span><span class="quick-link-arrow"></span></a>
 </div>
 
 <footer>
@@ -176,6 +198,7 @@
     <a href="cerimonia.html">Cerimonia</a>
     <a href="ricevimento.html">Ricevimento</a>
     <a href="programma.html">Programma</a>
+    <a href="testimoni-sposo.html">Testimoni</a>
     <a href="rsvp.html">RSVP</a>
     <a href="regalo.html">Regalo</a>
   </nav>
@@ -183,7 +206,7 @@
 
 <script>
   function tick() {
-    const diff = new Date('2027-06-17T16:00:00') - new Date();
+    const diff = new Date('2027-06-17T16:00:00+02:00') - new Date();
     if (diff <= 0) return;
     document.getElementById('cd-days').textContent  = Math.floor(diff / 86400000);
     document.getElementById('cd-hours').textContent = Math.floor((diff % 86400000) / 3600000);

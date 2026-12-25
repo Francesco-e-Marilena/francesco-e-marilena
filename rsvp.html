@@ -3,20 +3,31 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex"/>
+  <meta property="og:title" content="Francesco &amp; Marilena"/>
+  <meta property="og:description" content="17 Giugno 2027 · Sicilia"/>
+  <meta property="og:image" content="https://francesco-e-marilena.github.io/francesco-e-marilena/anteprima.jpg"/>
   <title>RSVP — Francesco & Marilena</title>
   <link rel="stylesheet" href="style.css">
   <style>
     .guest-row {
-      display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+      display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px;
     }
     .guest-num {
-      font-size: 11px; letter-spacing: 2px; color: var(--gold);
+      font-size: 14px; letter-spacing: 1px; color: var(--gold-dark);
       min-width: 22px; text-align: right; flex-shrink: 0;
     }
+    .guest-fields { flex: 1; min-width: 0; }
+    .guest-row select { margin: 8px 0 0 !important; }
+    .rsvp-error { color: #9a3b2b; font-size: 15px; text-align: center; margin-bottom: 12px; }
+    .rsvp-btn:disabled { opacity: 0.6; }
+    .rsvp-success { color: var(--gold-dark); outline: none; }
+    .rsvp-error:empty { display: none; }
+    .rsvp-hint { font-size: 14px; color: var(--brown-light); text-align: center; margin-top: 10px; }
     .guest-row input {
-      flex: 1;
+      width: 100%;
       border: 0.5px solid var(--gold-light); border-radius: 8px;
-      padding: 11px 14px; font-family: 'Jost', sans-serif; font-size: 14px;
+      padding: 11px 14px; font-family: 'Jost', sans-serif; font-size: 16px;
       font-weight: 300; color: var(--brown-dark); background: var(--cream);
       outline: none; transition: border-color 0.2s;
       margin-bottom: 0 !important;
@@ -41,8 +52,8 @@
       font-family: 'Cormorant Garamond', serif; font-style: italic;
     }
     .sub-label {
-      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 10px; display: block;
+      font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold-dark); margin-bottom: 10px; display: block;
     }
     .field-divider { height: 0.5px; background: var(--gold-light); margin: 16px 0; }
   </style>
@@ -54,6 +65,7 @@
   <a href="cerimonia.html">Cerimonia</a>
   <a href="ricevimento.html">Ricevimento</a>
   <a href="programma.html">Programma</a>
+  <a href="testimoni-sposo.html">Testimoni</a>
   <a href="rsvp.html" class="active">RSVP</a>
   <a href="regalo.html">Regalo</a>
 </nav>
@@ -71,15 +83,15 @@
   <p class="section-label">RSVP</p>
   <h2 class="section-title">Sarete con noi?</h2>
   <p class="body-text">
-    Ti chiediamo di confermare la tua presenza entro il
-    <span style="color: var(--gold);">30 Aprile 2027</span>
+    Vi chiediamo di confermare la vostra presenza entro il
+    <span style="color: var(--gold-dark);">30 Aprile 2027</span>
     così potremo organizzare al meglio ogni dettaglio della serata.
   </p>
 
   <div class="rsvp-box">
     <div id="rsvp-form">
 
-      <select id="rsvp-presenza">
+      <select id="rsvp-presenza" aria-label="Parteciperete?">
         <option value="">Parteciperete?</option>
         <option value="si">Sì, saremo presenti con gioia</option>
         <option value="no">No, purtroppo non potremo esserci</option>
@@ -88,34 +100,26 @@
       <div id="sezione-ospiti" style="display:none;">
         <div class="field-divider"></div>
 
-        <span class="sub-label">Quante persone parteciperanno?</span>
+        <span class="sub-label" id="lab-numero">Quante persone parteciperanno?</span>
         <div class="num-selector">
-          <button type="button" onclick="cambiaNumero(-1)">−</button>
-          <span id="num-display">1</span>
-          <button type="button" onclick="cambiaNumero(+1)">+</button>
+          <button type="button" aria-label="Una persona in meno" onclick="cambiaNumero(-1)">−</button>
+          <span id="num-display" aria-live="polite">1</span>
+          <button type="button" aria-label="Una persona in più" onclick="cambiaNumero(+1)">+</button>
         </div>
 
-        <span class="sub-label">Nome di ogni partecipante</span>
+        <span class="sub-label" id="lab-nomi">Nome di ogni partecipante</span>
         <div id="guest-fields"></div>
-
         <div class="field-divider"></div>
-
-        <select id="rsvp-intolleranze">
-          <option value="">Intolleranze / preferenze alimentari</option>
-          <option value="nessuna">Nessuna</option>
-          <option value="vegetariano">Vegetariano/a</option>
-          <option value="vegano">Vegano/a</option>
-          <option value="celiaco">Celiaco/a</option>
-          <option value="pesce">Allergia al pesce</option>
-          <option value="altro">Altro (specificare nel messaggio)</option>
-        </select>
       </div>
 
-      <textarea id="rsvp-note" placeholder="Vuoi lasciarci un messaggio? (opzionale)"></textarea>
-      <button class="rsvp-btn" onclick="inviaRSVP()">Conferma la presenza</button>
+      <input type="text" id="rsvp-trappola" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px;"/>
+      <textarea id="rsvp-note" aria-label="Messaggio" placeholder="Volete lasciarci un messaggio? Se in famiglia qualcuno non può venire, scrivetelo qui (opzionale)"></textarea>
+      <p class="rsvp-error" id="rsvp-errore" role="alert"></p>
+      <button class="rsvp-btn" id="rsvp-invia" onclick="inviaRSVP()">Invia la risposta</button>
+      <p class="rsvp-hint" id="rsvp-riserva" style="display:none;"><a id="rsvp-link" target="_blank" rel="noopener" style="color: var(--gold-dark);">Inviate la risposta su WhatsApp</a></p>
     </div>
 
-    <div class="rsvp-success" id="rsvp-success">
+    <div class="rsvp-success" id="rsvp-success" role="status" tabindex="-1">
       Grazie mille!<br>Non vediamo l'ora di festeggiare con voi 🤍
     </div>
   </div>
@@ -131,54 +135,112 @@
     <a href="cerimonia.html">Cerimonia</a>
     <a href="ricevimento.html">Ricevimento</a>
     <a href="programma.html">Programma</a>
+    <a href="testimoni-sposo.html">Testimoni</a>
     <a href="regalo.html">Regalo</a>
   </nav>
 </footer>
 
 <script>
+  // Codice del modulo Formspree: le risposte arrivano per email.
+  // Per usarne un altro, sostituite solo l'indirizzo qui sotto.
+  const FORMSPREE = 'https://formspree.io/f/xrejoedj';
+
+  const el = id => document.getElementById(id);
   let numPartecipanti = 1;
 
-  document.getElementById('rsvp-presenza').addEventListener('change', function() {
-    const sez = document.getElementById('sezione-ospiti');
-    if (this.value === 'si') {
-      sez.style.display = 'block';
-      aggiornaCampi();
-    } else {
-      sez.style.display = 'none';
-    }
+  el('rsvp-presenza').addEventListener('change', function() {
+    el('rsvp-errore').textContent = '';
+    el('sezione-ospiti').style.display = this.value ? 'block' : 'none';
+    const si = this.value === 'si';
+    el('lab-numero').textContent = si ? 'Quante persone parteciperanno?' : 'Quante persone non potranno esserci?';
+    el('lab-nomi').textContent = si ? 'Nome di ogni partecipante' : 'Nome di chi non potrà esserci';
+    aggiornaCampi();
   });
 
   function cambiaNumero(delta) {
     numPartecipanti = Math.max(1, Math.min(20, numPartecipanti + delta));
-    document.getElementById('num-display').textContent = numPartecipanti;
+    el('num-display').textContent = numPartecipanti;
     aggiornaCampi();
   }
 
+  // Aggiunge o toglie righe senza cancellare quanto già scritto
   function aggiornaCampi() {
-    const container = document.getElementById('guest-fields');
-    const esistenti = container.querySelectorAll('input');
-    const valori = Array.from(esistenti).map(i => i.value);
-    container.innerHTML = '';
-    for (let i = 0; i < numPartecipanti; i++) {
+    const container = el('guest-fields');
+    while (container.children.length > numPartecipanti) container.lastElementChild.remove();
+    while (container.children.length < numPartecipanti) {
+      const n = container.children.length + 1;
       const row = document.createElement('div');
       row.className = 'guest-row';
       row.innerHTML = `
-        <span class="guest-num">${i + 1}.</span>
-        <input type="text" placeholder="Nome e cognome" value="${valori[i] || ''}" />
-      `;
+        <span class="guest-num">${n}.</span>
+        <div class="guest-fields">
+          <input type="text" placeholder="Nome e cognome" aria-label="Nome e cognome, persona ${n}" />
+          <select aria-label="Intolleranze, persona ${n}">
+            <option value="">Nessuna intolleranza</option>
+            <option>Vegetariano/a</option>
+            <option>Vegano/a</option>
+            <option>Celiaco/a</option>
+            <option>Allergia al pesce</option>
+            <option>Bambino/a</option>
+            <option value="Altro, vedi messaggio">Altro (specificare nel messaggio)</option>
+          </select>
+        </div>`;
       container.appendChild(row);
     }
+    const si = el('rsvp-presenza').value === 'si';
+    container.querySelectorAll('select').forEach(s => { s.style.display = si ? 'block' : 'none'; });
   }
 
-  function inviaRSVP() {
-    const presenza = document.getElementById('rsvp-presenza').value;
-    if (!presenza) { alert('Per favore indica se parteciperai.'); return; }
-    if (presenza === 'si') {
-      const vuoti = Array.from(document.querySelectorAll('#guest-fields input')).some(i => !i.value.trim());
-      if (vuoti) { alert('Per favore inserisci il nome di tutti i partecipanti.'); return; }
+  async function inviaRSVP() {
+    const presenza = el('rsvp-presenza').value, errore = el('rsvp-errore');
+    if (!presenza) { errore.textContent = 'Per favore indicate se parteciperete.'; el('rsvp-presenza').focus(); return; }
+    const righe = Array.from(el('guest-fields').children);
+    const vuoto = righe.map(r => r.querySelector('input')).find(i => !i.value.trim());
+    if (vuoto) { errore.textContent = 'Per favore inserite il nome di ogni persona.'; vuoto.focus(); return; }
+    errore.textContent = '';
+
+    const si = presenza === 'si';
+    const nomi = righe.map(r => {
+      const cibo = r.querySelector('select').value;
+      return '• ' + r.querySelector('input').value.trim() + (si && cibo ? ` (${cibo})` : '');
+    }).join('\n');
+    const nota = el('rsvp-note').value.trim();
+    const primo = righe[0].querySelector('input').value.trim();
+    const bottone = el('rsvp-invia');
+    bottone.disabled = true;
+    bottone.textContent = 'Invio in corso...';
+    el('rsvp-riserva').style.display = 'none';
+
+    try {
+      const risposta = await fetch(FORMSPREE, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: `RSVP matrimonio: ${primo}, ${si ? righe.length + (righe.length > 1 ? ' presenti' : ' presente') : 'non viene'}`,
+          _gotcha: el('rsvp-trappola').value,
+          evento: 'Matrimonio 17 giugno 2027',
+          presenza: si ? 'Sì' : 'No',
+          persone: righe.length,
+          nomi: nomi,
+          messaggio: nota || '-'
+        })
+      });
+      if (!risposta.ok) throw new Error(risposta.status);
+      if (!si) el('rsvp-success').innerHTML = 'Grazie per avercelo detto.<br>Ci mancherete 🤍';
+      el('rsvp-form').style.display = 'none';
+      el('rsvp-success').style.display = 'block';
+      el('rsvp-success').scrollIntoView({ block: 'center' });
+    } catch (e) {
+      // Se l'invio non riesce la risposta non va persa: si puo' mandare su WhatsApp
+      const testo = 'Ciao Francesco e Marilena!\n\n'
+        + (si ? `Presenti il 17 giugno 2027 (${righe.length}):\n` : 'Purtroppo il 17 giugno 2027 non potranno esserci:\n')
+        + nomi + (nota ? '\n\n' + nota : '');
+      errore.textContent = 'La risposta non è partita. Riprovate, oppure:';
+      el('rsvp-link').href = 'https://wa.me/?text=' + encodeURIComponent(testo);
+      el('rsvp-riserva').style.display = 'block';
     }
-    document.getElementById('rsvp-form').style.display = 'none';
-    document.getElementById('rsvp-success').style.display = 'block';
+    bottone.disabled = false;
+    bottone.textContent = 'Invia la risposta';
   }
 
   aggiornaCampi();
