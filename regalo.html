@@ -54,6 +54,29 @@
     }
     .copy-btn:hover { background: var(--gold-dark); color: #fff; }
     .copy-btn.copied { background: var(--gold-dark); color: #fff; }
+
+    .viaggio { --nav: 56px; margin-top: calc(-1 * var(--nav)); }
+    .viaggio.viva { height: 620vh; }
+    .palco { position: relative; height: 100vh; min-height: 520px; overflow: hidden; }
+    .viva .palco { position: sticky; top: 0; height: 100lvh; min-height: 0; }
+    .palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .tappa { position: absolute; left: 1.4rem; right: 1.4rem; top: calc(var(--nav) + 5.5vh); text-align: center; }
+    .tappa + .tappa { opacity: 0; }
+    .tappa .section-label { color: var(--brown-mid); }
+    .tappa, .km { text-shadow: 0 0 6px #fdf8f5, 0 0 14px #fdf8f5, 0 0 14px #fdf8f5; }
+    .tappa h1, .tappa h2 {
+      font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic;
+      font-size: clamp(38px, 10.5vw, 58px); line-height: 1.1; color: var(--brown-dark);
+    }
+    .tappa h1 + p { font-size: 17px; color: var(--brown-mid); margin-top: 0.7rem; }
+    .km {
+      position: absolute; left: 0; right: 0; bottom: calc(100lvh - 100svh + 26px); text-align: center; opacity: 0;
+      font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; color: var(--gold-dark);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .frase { text-align: center; padding-top: 4.5rem; padding-bottom: 1.5rem; }
+    .frase p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; font-size: clamp(25px, 6.6vw, 32px); line-height: 1.4; color: var(--brown-dark); text-wrap: balance; }
+    @media (max-height: 520px) { .tappa { top: calc(var(--nav) + 4px); } .tappa h1, .tappa h2 { font-size: 30px; } .tappa .section-label { margin-bottom: 0; } }
   </style>
 </head>
 <body>
@@ -68,24 +91,36 @@
   <a href="regalo.html" class="active">Regalo</a>
 </nav>
 
-<!-- Hero con sakura giapponese -->
-<div class="page-hero">
-  <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1522383225653-ed111181a951?w=1400&q=80');"></div>
-  <div class="page-hero-content">
-    <p class="page-hero-label">Viaggio di nozze</p>
-    <h1 class="page-hero-title">Un pensiero per noi</h1>
-    <p class="page-hero-sub">Giappone 🌸</p>
+<!-- Il viaggio: scorrendo si vola da Roma a Tokyo, si va a Osaka e si vola a Seul -->
+<div class="viaggio">
+  <div class="palco">
+    <canvas role="img" aria-label="Il viaggio sul mappamondo: da Roma a Tokyo, poi da Osaka a Seul"></canvas>
+    <div class="tappa">
+      <p class="section-label">Viaggio di nozze</p>
+      <h1>Un pensiero per noi</h1>
+      <p>Scorrete, e partite con noi</p>
+    </div>
+    <div class="tappa"><p class="section-label">Si parte da</p><h2>Roma</h2></div>
+    <div class="tappa"><p class="section-label">Giappone, si atterra a</p><h2>Tokyo</h2></div>
+    <div class="tappa"><p class="section-label">Giappone, si riparte da</p><h2>Osaka</h2></div>
+    <div class="tappa"><p class="section-label">Corea del Sud, si atterra a</p><h2>Seul</h2></div>
+    <p class="km" aria-hidden="true"><span>0</span> km</p>
   </div>
 </div>
 
-<section>
+<section class="frase">
+  <p>Il regalo più bello siete voi.<br>Il resto ci porterà un po’ più lontano.</p>
+</section>
+
+<div class="divider"><div class="div-line"></div><div class="div-dot"></div><div class="div-line"></div></div>
+
+<section style="padding-top: 0;">
   <p class="section-label">Con affetto</p>
   <h2 class="section-title">Il vostro regalo</h2>
   <p class="body-text">
-    La vostra presenza è già il regalo più bello che potete farci.
-    Se però volete contribuire al nostro viaggio di nozze,
-    qui sotto trovate il nostro IBAN — basta copiarlo e incollarlo
-    nella vostra app bancaria per effettuare il bonifico.
+    Se volete accompagnarci in Giappone e in Corea del Sud,
+    qui sotto trovate il nostro IBAN: basta copiarlo e incollarlo
+    nella vostra app bancaria.
   </p>
 
   <div class="iban-card">
@@ -94,14 +129,6 @@
     <div class="iban-code" id="iban-f">IT04 T034 7501 605C C001 3137 058</div>
     <button class="copy-btn" onclick="copyIban('iban-f', this)">Copia IBAN</button>
   </div>
-</section>
-
-<div class="divider"><div class="div-line"></div><div class="div-dot"></div><div class="div-line"></div></div>
-
-<section style="padding-top: 0; text-align: center;">
-  <p class="body-text" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; color: var(--brown-mid);">
-    "Con voi accanto, ogni sogno diventa possibile."
-  </p>
 </section>
 
 <div class="divider"><div class="div-line"></div><div class="div-dot"></div><div class="div-line"></div></div>
@@ -119,6 +146,131 @@
   </nav>
 </footer>
 
+<script src="mondo.js"></script>
+<script>
+  (function () {
+    const ROMA = [12.5, 41.9], TOKYO = [139.75, 35.68], OSAKA = [135.5, 34.69], SEUL = [126.98, 37.55];
+    const TERRA = 6371;                                        // raggio in km: le distanze sono in linea d'aria
+    const viaggio = document.querySelector('.viaggio'), palco = viaggio.querySelector('.palco'), tela = viaggio.querySelector('canvas');
+    const nav = document.querySelector('nav'), tappe = [...viaggio.querySelectorAll('.tappa')], km = viaggio.querySelector('.km');
+    const c = tela.getContext('2d'), fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const proj = d3.geoOrthographic().precision(0.4), linea = d3.geoPath(proj, c), reticolo = d3.geoGraticule().step([20, 20])();
+    const volo1 = d3.geoInterpolate(ROMA, TOKYO), treno = d3.geoInterpolate(TOKYO, OSAKA), volo2 = d3.geoInterpolate(OSAKA, SEUL);
+    const quanti = (a, b) => d3.geoDistance(a, b) * TERRA;
+    const km1 = quanti(ROMA, TOKYO), km2 = quanti(TOKYO, OSAKA), km3 = quanti(OSAKA, SEUL);
+    const META = [78, 47];                                     // il centro dell'ultima veduta, con tutta la rotta
+    const tra = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a)));
+    const dolce = x => x * x * (3 - 2 * x), mix = (a, b, t) => a + (b - a) * t;
+    let L = 0, A = 0, attesa = false;
+
+    function misura() {
+      viaggio.style.setProperty('--nav', nav.offsetHeight + 'px');
+      L = palco.clientWidth; A = palco.clientHeight;
+      const d = Math.min(devicePixelRatio || 1, 2);
+      tela.width = L * d; tela.height = A * d; c.setTransform(d, 0, 0, d, 0, 0);
+      disegna();
+    }
+    function area(o, colore, bordo) {
+      c.beginPath(); linea(o); c.fillStyle = colore; c.fill();
+      if (bordo) { c.strokeStyle = bordo; c.lineWidth = 0.7; c.stroke(); }
+    }
+    function disegna() {
+      attesa = false;
+      const p = fermo ? 1 : tra(-viaggio.getBoundingClientRect().top / (viaggio.offsetHeight - A), 0, 1);
+      const w = Math.min(L, A * 0.62);
+      const v1 = dolce(tra(p, 0.24, 0.5)), vt = dolce(tra(p, 0.6, 0.68)), v2 = dolce(tra(p, 0.77, 0.86)), fine = dolce(tra(p, 0.925, 0.99));
+
+      // dove guarda il mappamondo, e da quanto vicino
+      const via0 = dolce(tra(p, 0.04, 0.17));
+      let centro = v2 > 0 ? volo2(v2) : vt > 0 ? treno(vt) : v1 > 0 ? volo1(v1) : [mix(30, ROMA[0], via0), mix(30, ROMA[1], via0)];
+      if (fine > 0) centro = d3.geoInterpolate(SEUL, META)(fine);
+      let r = mix(0.44, 1.9, via0);
+      if (v1 > 0) r = mix(mix(1.9, 3.2, v1), 0.62, Math.sin(Math.PI * v1) ** 0.8);
+      if (v2 > 0) r = mix(3.2, 3, v2);
+      if (fine > 0) r = mix(3, 0.46, fine);
+      proj.rotate([-centro[0], -centro[1]]).scale(r * w).translate([L / 2, A * 0.59]);
+
+      c.clearRect(0, 0, L, A);
+      area({ type: 'Sphere' }, '#f7ede5', '#e8d5c8');
+      c.beginPath(); linea(reticolo); c.strokeStyle = '#eedfd4'; c.lineWidth = 0.6; c.stroke();
+      area(MONDO.terra, '#e9d9cc', '#dcc5b3');
+      area(MONDO.italia, '#dbb894', '#c4956a');
+      area(MONDO.giappone, '#dbb894', '#c4956a');
+      area(MONDO.corea, '#dbb894', '#c4956a');
+
+      // la rotta percorsa fin qui
+      const tratto = (f, t) => d3.range(0, 41).map(i => f(t * i / 40));
+      c.strokeStyle = '#8f6039'; c.lineWidth = 2; c.lineCap = 'round'; c.lineJoin = 'round';
+      const via = v1 > 0 ? tratto(volo1, v1) : [];
+      if (via.length) { c.beginPath(); linea({ type: 'LineString', coordinates: via }); c.stroke(); }
+      if (vt > 0) { c.setLineDash([1, 5]); c.beginPath(); linea({ type: 'LineString', coordinates: tratto(treno, vt) }); c.stroke(); c.setLineDash([]); }
+      if (v2 > 0) { c.beginPath(); linea({ type: 'LineString', coordinates: tratto(volo2, v2) }); c.stroke(); }
+
+      // le citta': un punto, il nome e la bandierina che si alza all'arrivo
+      const vicino = tra(r, 1, 1.7);
+      const citta = (q, nome, bandiera, su, verso, conNome) => {
+        if (su <= 0 || d3.geoDistance(q, centro) > 1.45) return;
+        const [x, y] = proj(q), h = 34 * su;
+        c.save(); c.globalAlpha = (nome === 'Osaka' ? vicino : 1) * Math.min(1, su * 2);
+        c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - h); c.strokeStyle = '#5a3f2b'; c.lineWidth = 1.5; c.stroke();
+        c.save(); c.translate(verso > 0 ? x : x - 27, y - h); c.globalAlpha *= tra(su, 0.4, 0.9);
+        bandiera(); c.strokeStyle = 'rgba(90,63,43,0.55)'; c.lineWidth = 0.7; c.strokeRect(0, 0, 27, 18); c.restore();
+        c.beginPath(); c.arc(x, y, 4.5, 0, 7); c.fillStyle = '#fdf8f5'; c.fill(); c.strokeStyle = '#8f6039'; c.lineWidth = 2; c.stroke();
+        c.globalAlpha *= vicino;
+        c.font = "400 15px Jost, sans-serif"; c.textAlign = 'center'; c.textBaseline = 'top';
+        c.lineWidth = 4; c.lineJoin = 'round'; c.strokeStyle = 'rgba(253,248,245,0.85)'; c.strokeText(nome, x, y + 10); c.fillStyle = '#5a3f2b'; c.fillText(nome, x, y + 10);
+        c.restore();
+      };
+      const campo = (x, w, colore) => { c.fillStyle = colore; c.fillRect(x, 0, w, 18); };
+      const italiana = () => { campo(0, 9, '#4f8a5b'); campo(9, 9, '#ffffff'); campo(18, 9, '#c0504a'); };
+      const giapponese = () => { campo(0, 27, '#ffffff'); c.beginPath(); c.arc(13.5, 9, 5.2, 0, 7); c.fillStyle = '#bc2f3e'; c.fill(); };
+      const coreana = () => {
+        campo(0, 27, '#ffffff');
+        c.save(); c.translate(13.5, 9);
+        c.save(); c.rotate(Math.atan2(2, 3));
+        c.beginPath(); c.arc(0, 0, 4.6, Math.PI, 0); c.fillStyle = '#c0394b'; c.fill();
+        c.beginPath(); c.arc(0, 0, 4.6, 0, Math.PI); c.fillStyle = '#2f5597'; c.fill();
+        c.beginPath(); c.arc(-2.3, 0, 2.3, 0, 7); c.fillStyle = '#c0394b'; c.fill();
+        c.beginPath(); c.arc(2.3, 0, 2.3, 0, 7); c.fillStyle = '#2f5597'; c.fill();
+        c.restore();
+        // i quattro trigrammi: 1 = linea intera, 0 = spezzata
+        [[-1, -1, [1, 1, 1]], [1, 1, [0, 0, 0]], [1, -1, [0, 1, 0]], [-1, 1, [1, 0, 1]]].forEach(([sx, sy, t]) => {
+          c.save(); c.translate(sx * 8.6, sy * 5.3); c.rotate(sx * sy > 0 ? -Math.atan2(3, 2) + Math.PI : Math.atan2(3, 2)); c.fillStyle = '#2a2320';
+          t.forEach((piena, i) => { const y = (i - 1) * 1.4 - 0.45; if (piena) c.fillRect(-2, y, 4, 0.9); else { c.fillRect(-2, y, 1.7, 0.9); c.fillRect(0.3, y, 1.7, 0.9); } });
+          c.restore();
+        });
+        c.restore();
+      };
+      citta(ROMA, 'Roma', italiana, tra(p, 0.13, 0.18), -1);
+      citta(OSAKA, 'Osaka', giapponese, tra(p, 0.67, 0.71), -1);
+      citta(TOKYO, 'Tokyo', giapponese, tra(p, 0.49, 0.54), 1);
+      citta(SEUL, 'Seul', coreana, tra(p, 0.85, 0.89), -1);
+
+      // l'aereo
+      const inVolo = v1 > 0 && v1 < 1 ? [volo1, v1] : v2 > 0 && v2 < 1 ? [volo2, v2] : null;
+      if (inVolo) {
+        const [f, t] = inVolo, a = proj(f(Math.max(0, t - 0.01))), b = proj(f(Math.min(1, t + 0.01))), q = proj(f(t));
+        c.save(); c.translate(q[0], q[1]); c.rotate(Math.atan2(b[1] - a[1], b[0] - a[0])); c.scale(1.15, 1.15);
+        c.fillStyle = '#5a3f2b'; c.strokeStyle = '#fdf8f5'; c.lineWidth = 2; c.lineJoin = 'round';
+        c.beginPath();
+        [[13, 0], [10, -1.8], [4, -1.8], [-3, -11], [-5.6, -11], [-2, -1.8], [-8, -1.6], [-10.5, -5], [-12.5, -5], [-11, 0],
+         [-12.5, 5], [-10.5, 5], [-8, 1.6], [-2, 1.8], [-5.6, 11], [-3, 11], [4, 1.8], [10, 1.8]].forEach((k, i) => i ? c.lineTo(k[0], k[1]) : c.moveTo(k[0], k[1]));
+        c.closePath(); c.stroke(); c.fill(); c.restore();
+      }
+
+      const fra = (a, b) => tra(p, a, a + 0.04) * (1 - tra(p, b, b + 0.04));
+      const mostra = [1 - tra(p, 0.04, 0.1), fra(0.12, 0.24), fra(0.47, 0.58), fra(0.65, 0.76), fra(0.83, 0.9)];
+      if (fermo) mostra.fill(0).splice(0, 1, 1);
+      tappe.forEach((e, i) => { e.style.opacity = mostra[i]; e.style.visibility = mostra[i] ? 'visible' : 'hidden'; });
+      km.style.opacity = tra(p, 0.25, 0.29);
+      km.firstElementChild.textContent = Math.round(km1 * v1 + km2 * vt + km3 * v2).toLocaleString('it-IT', { useGrouping: 'always' });
+    }
+    if (fermo) tappe[0].lastElementChild.textContent = 'Giappone e Corea del Sud';
+    else { viaggio.classList.add('viva'); addEventListener('scroll', () => { if (!attesa) { attesa = true; requestAnimationFrame(disegna); } }, { passive: true }); }
+    addEventListener('resize', misura);
+    misura();
+  })();
+</script>
 <script>
   function copyIban(id, btn) {
     const text = document.getElementById(id).textContent.replace(/\s/g, '');
