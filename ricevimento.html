@@ -22,6 +22,8 @@
       width: 100%; height: 180px; object-fit: cover;
       border-radius: 12px; display: block;
     }
+    .location-img-row img:first-child { grid-column: 1 / -1; height: 280px; }
+    .location-img-row img.acquerello { grid-column: 1 / -1; height: auto; border-radius: 0; }
     .location-info {
       background: var(--white); border: 0.5px solid var(--gold-light);
       border-radius: 14px; padding: 1.6rem; margin-top: 1.2rem;
@@ -84,7 +86,7 @@
 
   <div class="location-img-row">
     <img src="Commenda2.jpg" alt="Commenda di San Calogero - dettaglio" />
-    <img src="Commenda3.jpg" alt="Commenda di San Calogero - giardini" />
+    <img class="acquerello" src="commenda-acquerello.jpg" alt="La facciata della Commenda di San Calogero, illustrata ad acquerello" />
   </div>
 
   <div class="location-info">
