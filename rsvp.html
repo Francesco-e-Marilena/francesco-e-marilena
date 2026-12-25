@@ -18,6 +18,18 @@
       min-width: 22px; text-align: right; flex-shrink: 0;
     }
     .guest-fields { flex: 1; min-width: 0; }
+    /* La nostra foto: il titolo sta in alto, sopra le luci del concerto, e lascia liberi i visi */
+    .hero-noi { height: auto; aspect-ratio: 6 / 7; align-items: flex-start; }
+    .hero-noi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 73%; }
+    .hero-noi::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(24,18,15,0.82), rgba(24,18,15,0.6) 24%, rgba(24,18,15,0) 46%); }
+    .hero-noi .page-hero-content { padding-top: 8.5%; }
+    .hero-noi .page-hero-label { margin-bottom: 0.4rem; }
+    @media (min-width: 501px) { .hero-noi { aspect-ratio: 72 / 70; } .hero-noi .page-hero-content { padding-top: 6%; } }
+    .rsvp-box select {
+      appearance: none; -webkit-appearance: none; padding-right: 38px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238f6039' stroke-width='1.3'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center;
+    }
     .guest-row select { margin: 8px 0 0 !important; }
     .rsvp-error { color: #9a3b2b; font-size: 15px; text-align: center; margin-bottom: 12px; }
     .rsvp-btn:disabled { opacity: 0.6; }
@@ -70,12 +82,11 @@
   <a href="regalo.html">Regalo</a>
 </nav>
 
-<div class="page-hero">
-  <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1400&q=80');"></div>
+<div class="page-hero hero-noi">
+  <img src="noi.jpg" width="1440" height="1680" alt="Francesco e Marilena il giorno della proposta, con l'anello"/>
   <div class="page-hero-content">
     <p class="page-hero-label">Ci farebbe tanto piacere</p>
     <h1 class="page-hero-title">Sarete con noi?</h1>
-    <p class="page-hero-sub">Entro il 30 Aprile 2027</p>
   </div>
 </div>
 
@@ -107,7 +118,7 @@
           <button type="button" aria-label="Una persona in più" onclick="cambiaNumero(+1)">+</button>
         </div>
 
-        <span class="sub-label" id="lab-nomi">Nome di ogni partecipante</span>
+        <span class="sub-label" id="lab-nomi">Nome, età e intolleranze</span>
         <div id="guest-fields"></div>
         <div class="field-divider"></div>
       </div>
@@ -153,7 +164,7 @@
     el('sezione-ospiti').style.display = this.value ? 'block' : 'none';
     const si = this.value === 'si';
     el('lab-numero').textContent = si ? 'Quante persone parteciperanno?' : 'Quante persone non potranno esserci?';
-    el('lab-nomi').textContent = si ? 'Nome di ogni partecipante' : 'Nome di chi non potrà esserci';
+    el('lab-nomi').textContent = si ? 'Nome, età e intolleranze' : 'Nome di chi non potrà esserci';
     aggiornaCampi();
   });
 
@@ -175,13 +186,20 @@
         <span class="guest-num">${n}.</span>
         <div class="guest-fields">
           <input type="text" placeholder="Nome e cognome" aria-label="Nome e cognome, persona ${n}" />
-          <select aria-label="Intolleranze, persona ${n}">
+          <select class="eta" aria-label="Età, persona ${n}">
+            <option value="">Età: adulto</option>
+            <option>0-2 anni</option>
+            <option>3-5 anni</option>
+            <option>6-9 anni</option>
+            <option>10-13 anni</option>
+            <option>14-17 anni</option>
+          </select>
+          <select class="cibo" aria-label="Intolleranze, persona ${n}">
             <option value="">Nessuna intolleranza</option>
             <option>Vegetariano/a</option>
             <option>Vegano/a</option>
             <option>Celiaco/a</option>
             <option>Allergia al pesce</option>
-            <option>Bambino/a</option>
             <option value="Altro, vedi messaggio">Altro (specificare nel messaggio)</option>
           </select>
         </div>`;
@@ -201,9 +219,12 @@
 
     const si = presenza === 'si';
     const nomi = righe.map(r => {
-      const cibo = r.querySelector('select').value;
-      return '• ' + r.querySelector('input').value.trim() + (si && cibo ? ` (${cibo})` : '');
+      const dettagli = [r.querySelector('.eta').value, r.querySelector('.cibo').value].filter(Boolean).join(', ');
+      return '• ' + r.querySelector('input').value.trim() + (si && dettagli ? ` (${dettagli})` : '');
     }).join('\n');
+    // Conteggio per l'animazione: "bambini" sono quelli fino a 13 anni
+    const eta = righe.map(r => r.querySelector('.eta').value);
+    const bambini = eta.filter(e => e && e !== '14-17 anni').length;
     const nota = el('rsvp-note').value.trim();
     const primo = righe[0].querySelector('input').value.trim();
     const bottone = el('rsvp-invia');
@@ -216,11 +237,15 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          _subject: `RSVP matrimonio: ${primo}, ${si ? righe.length + (righe.length > 1 ? ' presenti' : ' presente') : 'non viene'}`,
+          _subject: `RSVP matrimonio: ${primo}, ${si ? righe.length + (righe.length > 1 ? ' presenti' : ' presente') + (bambini ? `, di cui ${bambini} ${bambini > 1 ? 'bambini' : 'bambino'}` : '') : 'non viene'}`,
           _gotcha: el('rsvp-trappola').value,
           evento: 'Matrimonio 17 giugno 2027',
           presenza: si ? 'Sì' : 'No',
           persone: righe.length,
+          ...(si && {
+            bambini_fino_a_13_anni: bambini,
+            eta_bambini: eta.filter(Boolean).join(', ') || '-'
+          }),
           nomi: nomi,
           messaggio: nota || '-'
         })
